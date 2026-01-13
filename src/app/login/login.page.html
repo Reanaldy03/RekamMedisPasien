@@ -1,0 +1,129 @@
+<ion-content [fullscreen]="true" class="login-content">
+  <div class="login-container">
+    <div class="logo-section">
+      <div class="logo-wrapper">
+        <ion-img src="assets/logo.png" class="logo"></ion-img>
+      </div>
+      <h1 class="app-title">Rekam Medis Pasien</h1>
+      <h2 class="page-title">{{ isLoginMode ? 'Selamat Datang' : 'Buat Akun Baru' }}</h2>
+      <p class="subtitle">{{ isLoginMode ? 'Masuk untuk melanjutkan' : 'Daftar untuk memulai' }}</p>
+    </div>
+
+    <ion-card *ngIf="isLoginMode" class="login-card">
+      <ion-card-content>
+        <div class="form-group">
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="person-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Username</ion-label>
+            <ion-input 
+              [(ngModel)]="username" 
+              type="text" 
+              placeholder="Masukkan username"
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="lock-closed-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Password</ion-label>
+            <ion-input 
+              [(ngModel)]="password" 
+              [type]="showPassword ? 'text' : 'password'" 
+              placeholder="Masukkan password"
+              class="custom-input">
+            </ion-input>
+            <ion-button fill="clear" slot="end" (click)="togglePasswordVisibility()" class="eye-button">
+              <ion-icon [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+            </ion-button>
+          </ion-item>
+        </div>
+
+        <ion-button expand="block" (click)="login()" class="login-button" shape="round">
+          <ion-icon name="log-in-outline" slot="start"></ion-icon>
+          Login
+        </ion-button>
+
+        <div class="register-link">
+          <p>Belum punya akun? <a (click)="toggleMode()" class="link-text">Daftar di sini</a></p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card *ngIf="!isLoginMode" class="login-card register-card">
+      <ion-card-content>
+        <div class="form-group">
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="person-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Nama Lengkap</ion-label>
+            <ion-input 
+              [(ngModel)]="registerData.nama" 
+              type="text" 
+              placeholder="Masukkan nama lengkap"
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="mail-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Email</ion-label>
+            <ion-input 
+              [(ngModel)]="registerData.email" 
+              type="email" 
+              placeholder="Masukkan email"
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="person-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Username</ion-label>
+            <ion-input 
+              [(ngModel)]="registerData.username" 
+              type="text" 
+              placeholder="Masukkan username"
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="lock-closed-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Password</ion-label>
+            <ion-input 
+              [(ngModel)]="registerData.password" 
+              [type]="showPassword ? 'text' : 'password'" 
+              placeholder="Masukkan password"
+              class="custom-input">
+            </ion-input>
+            <ion-button fill="clear" slot="end" (click)="togglePasswordVisibility()" class="eye-button">
+              <ion-icon [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+            </ion-button>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="lock-closed-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Konfirmasi Password</ion-label>
+            <ion-input 
+              [(ngModel)]="registerData.confirmPassword" 
+              [type]="showConfirmPassword ? 'text' : 'password'" 
+              placeholder="Konfirmasi password"
+              class="custom-input">
+            </ion-input>
+            <ion-button fill="clear" slot="end" (click)="toggleConfirmPasswordVisibility()" class="eye-button">
+              <ion-icon [name]="showConfirmPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+            </ion-button>
+          </ion-item>
+        </div>
+
+        <ion-button expand="block" (click)="register()" class="login-button" shape="round">
+          <ion-icon name="person-add-outline" slot="start"></ion-icon>
+          Daftar
+        </ion-button>
+
+        <div class="register-link">
+          <p>Sudah punya akun? <a (click)="toggleMode()" class="link-text">Login di sini</a></p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+

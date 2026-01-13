@@ -1,0 +1,96 @@
+<ion-content [fullscreen]="true" class="tab-content">
+  <div class="page-container">
+    <!-- Header Section -->
+    <div class="header-section">
+      <div class="header-content">
+        <ion-icon name="business" class="header-icon"></ion-icon>
+        <h1 class="page-title">Rumah Sakit</h1>
+        <p class="page-subtitle">Kelola data rumah sakit</p>
+      </div>
+    </div>
+
+    <!-- Search Card -->
+    <ion-card class="search-card">
+      <ion-card-content>
+        <div class="search-container">
+          <ion-item lines="none" class="search-item">
+            <ion-icon name="search-outline" slot="start" class="search-icon"></ion-icon>
+            <ion-input [(ngModel)]="searchTerm" (ionInput)="filterData()" placeholder="Cari rumah sakit..."
+              debounce="300" class="search-input">
+            </ion-input>
+          </ion-item>
+          <ion-button *ngIf="isAdmin" (click)="addRumahSakit()" class="add-button" fill="solid" shape="round">
+            <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Data List Card -->
+    <ion-card *ngIf="filteredData.length > 0" class="data-card">
+      <ion-card-content>
+        <div class="data-list">
+          <ion-item-sliding *ngFor="let rs of filteredData" class="data-slide" [disabled]="!isAdmin">
+            <ion-item lines="none" class="data-item" (click)="isAdmin ? editRumahSakit(rs) : null" [button]="isAdmin">
+              <div slot="start" class="rs-avatar">
+                <ion-icon name="business" class="avatar-icon"></ion-icon>
+              </div>
+              <ion-label class="data-label">
+                <h2 class="data-name">{{ rs.nama }}</h2>
+                <div class="data-info">
+                  <p class="info-item">
+                    <ion-icon name="code-outline"></ion-icon>
+                    <span>{{ rs.kode_rs }}</span>
+                  </p>
+                  <p class="info-item" *ngIf="rs.kota">
+                    <ion-icon name="location-outline"></ion-icon>
+                    <span>{{ rs.kota }}, {{ rs.provinsi }}</span>
+                  </p>
+                  <p class="info-item" *ngIf="rs.tipe">
+                    <ion-icon name="medal-outline"></ion-icon>
+                    <span>Tipe {{ rs.tipe }} - {{ rs.akreditasi }}</span>
+                  </p>
+                  <p class="info-item" *ngIf="rs.no_telp">
+                    <ion-icon name="call-outline"></ion-icon>
+                    <span>{{ rs.no_telp }}</span>
+                  </p>
+                </div>
+              </ion-label>
+              <ion-icon *ngIf="isAdmin" name="chevron-forward-outline" slot="end" class="chevron-icon"></ion-icon>
+            </ion-item>
+            <ion-item-options side="end" *ngIf="isAdmin">
+              <ion-item-option (click)="editRumahSakit(rs)" color="primary" class="action-button">
+                <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+                <span>Edit</span>
+              </ion-item-option>
+              <ion-item-option (click)="deleteRumahSakit(rs)" color="danger" class="action-button">
+                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+                <span>Hapus</span>
+              </ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Empty State -->
+    <ion-card *ngIf="filteredData.length === 0 && !loading" class="empty-card">
+      <ion-card-content>
+        <div class="empty-state">
+          <ion-icon name="business-outline" class="empty-icon"></ion-icon>
+          <h3 class="empty-title">{{ searchTerm ? 'Tidak ditemukan' : 'Belum ada data' }}</h3>
+          <p class="empty-text">{{ searchTerm ? 'Coba kata kunci lain' : 'Mulai dengan menambahkan rumah sakit baru' }}
+          </p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="loading-container">
+      <ion-spinner name="crescent" color="light"></ion-spinner>
+    </div>
+
+    <!-- Spacer for floating tab bar -->
+    <div style="height: 120px;"></div>
+  </div>
+</ion-content>

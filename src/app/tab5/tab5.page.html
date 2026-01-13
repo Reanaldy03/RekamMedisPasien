@@ -1,0 +1,127 @@
+<ion-content [fullscreen]="true" class="tab-content">
+    <div class="page-container">
+        <div class="header-section">
+            <div class="header-content">
+                <ion-icon name="document-text" class="header-icon"></ion-icon>
+                <h1 class="page-title">Rekam Medis</h1>
+                <p class="page-subtitle">Kelola rekam medis pasien</p>
+            </div>
+        </div>
+
+        <!-- View Mode: List -->
+        <div *ngIf="!isAdding">
+            <ion-card class="search-card">
+                <ion-card-content>
+                    <div class="search-container">
+                        <ion-item lines="none" class="search-item">
+                            <ion-icon name="search-outline" slot="start"></ion-icon>
+                            <ion-input [(ngModel)]="searchTerm" (ionInput)="filterData()"
+                                placeholder="Cari rekam medis...">
+                            </ion-input>
+                        </ion-item>
+                        <ion-button *ngIf="canCreateVisit" (click)="addRecord()" class="add-button" fill="solid"
+                            shape="round">
+                            <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+                        </ion-button>
+                    </div>
+                </ion-card-content>
+            </ion-card>
+
+            <ion-card *ngIf="filteredData.length > 0" class="data-card">
+                <ion-card-content>
+                    <ion-item *ngFor="let record of filteredData" lines="full" button (click)="viewDetail(record)">
+                        <div slot="start" class="record-icon">
+                            <ion-icon name="clipboard"></ion-icon>
+                        </div>
+                        <ion-label>
+                            <h2 class="record-patient">{{ record.nama_pasien }}</h2>
+                            <p class="info-item">
+                                <ion-icon name="medical"></ion-icon>
+                                <span>{{ record.nama_penyakit || record.diagnosa }}</span>
+                            </p>
+                            <p class="info-item">
+                                <ion-icon name="person"></ion-icon>
+                                <span>{{ record.nama_dokter }} - {{ record.spesialisasi }}</span>
+                            </p>
+                            <p class="info-item">
+                                <ion-icon name="calendar"></ion-icon>
+                                <span>{{ record.tanggal_kunjungan | date:'dd MMM yyyy' }}</span>
+                            </p>
+                        </ion-label>
+                        <ion-note slot="end" color="medium">
+                            {{ record.status_kunjungan }}
+                        </ion-note>
+                    </ion-item>
+                </ion-card-content>
+            </ion-card>
+
+            <ion-card *ngIf="filteredData.length === 0 && !loading" class="empty-card">
+                <ion-card-content>
+                    <div class="empty-state">
+                        <ion-icon name="document-text-outline" class="empty-icon"></ion-icon>
+                        <h3 class="empty-title">{{ searchTerm ? 'Tidak ditemukan' : 'Belum ada data' }}</h3>
+                        <p class="empty-text">{{ searchTerm ? 'Coba kata kunci lain' : 'Mulai dengan menambahkan rekam
+                            medis baru' }}</p>
+                    </div>
+                </ion-card-content>
+            </ion-card>
+        </div>
+
+        <!-- Add Mode: Form -->
+        <div *ngIf="isAdding" class="form-container">
+            <ion-card class="form-card">
+                <ion-card-header>
+                    <ion-card-title>Rekam Medis Baru</ion-card-title>
+                </ion-card-header>
+                <ion-card-content>
+                    <ion-item lines="full" class="form-item">
+                        <ion-label position="stacked">Nama Pasien</ion-label>
+                        <ion-select [(ngModel)]="newRecord.pasien_id" placeholder="Pilih Pasien">
+                            <ion-select-option *ngFor="let p of allPasien" [value]="p.id">
+                                {{ p.nama }} ({{ p.no_rm }})
+                            </ion-select-option>
+                        </ion-select>
+                    </ion-item>
+
+                    <ion-item lines="full" class="form-item">
+                        <ion-label position="stacked">Dokter Pemeriksa</ion-label>
+                        <ion-select [(ngModel)]="newRecord.dokter_id" placeholder="Pilih Dokter">
+                            <ion-select-option *ngFor="let d of allDokter" [value]="d.id">
+                                {{ d.nama }} - {{ d.spesialisasi }}
+                            </ion-select-option>
+                        </ion-select>
+                    </ion-item>
+
+                    <ion-item lines="full" class="form-item">
+                        <ion-label position="stacked">Penyakit / Diagnosa</ion-label>
+                        <ion-input [(ngModel)]="newRecord.diagnosa" placeholder="Tulis diagnosa..."></ion-input>
+                    </ion-item>
+
+                    <ion-item lines="full" class="form-item">
+                        <ion-label position="stacked">Keluhan Utama</ion-label>
+                        <ion-textarea [(ngModel)]="newRecord.keluhan_utama" rows="3"
+                            placeholder="Keluhan pasien..."></ion-textarea>
+                    </ion-item>
+
+                    <ion-item lines="full" class="form-item">
+                        <ion-label position="stacked">Tanggal Kunjungan</ion-label>
+                        <ion-input type="date" [(ngModel)]="newRecord.tanggal_kunjungan"></ion-input>
+                    </ion-item>
+
+                    <div class="form-buttons">
+                        <ion-button (click)="cancelAdd()" fill="outline" color="medium" expand="block">
+                            Batal
+                        </ion-button>
+                        <ion-button (click)="saveRecord()" [disabled]="isSubmitting" expand="block">
+                            {{ isSubmitting ? 'Menyimpan...' : 'Simpan Data' }}
+                        </ion-button>
+                    </div>
+                </ion-card-content>
+            </ion-card>
+        </div>
+
+        <div *ngIf="loading" class="loading-container">
+            <ion-spinner color="light"></ion-spinner>
+        </div>
+    </div>
+</ion-content>

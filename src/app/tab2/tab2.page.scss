@@ -1,0 +1,337 @@
+.tab-content {
+  --background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-bottom: 100px;
+}
+
+.page-container {
+  padding: 20px 16px;
+  padding-bottom: 160px;
+  min-height: 100vh;
+}
+
+// Header Section (same as tab1)
+.header-section {
+  margin-bottom: 24px;
+  animation: fadeInDown 0.6s ease-out;
+
+  .header-content {
+    text-align: center;
+    color: white;
+
+    .header-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      opacity: 0.95;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      letter-spacing: 0.5px;
+    }
+
+    .page-subtitle {
+      font-size: 14px;
+      margin: 0;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+  }
+}
+
+// Search Card
+.search-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  margin-bottom: 20px;
+  background: white;
+  animation: slideUp 0.5s ease-out;
+
+  ion-card-content {
+    padding: 16px;
+  }
+
+  .search-container {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .search-item {
+    --background: #f8f9fa;
+    --border-radius: 12px;
+    --padding-start: 15px;
+    --padding-end: 15px;
+    --inner-padding-end: 0;
+    --inner-padding-start: 0;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    flex: 1;
+
+    &:focus-within {
+      --background: #ffffff;
+      border-color: #4CAF50;
+      box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+    }
+
+    .search-icon {
+      color: #4CAF50;
+      font-size: 22px;
+      margin-right: 12px;
+    }
+
+    .search-input {
+      --color: #333;
+      --placeholder-color: #999;
+      font-size: 15px;
+    }
+  }
+
+  .add-button {
+    --background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    --background-activated: #2E7D32;
+    --color: white;
+    --box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+    --border-radius: 12px;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+
+    &:hover {
+      --box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+      transform: translateY(-2px);
+    }
+
+    ion-icon {
+      font-size: 24px;
+    }
+  }
+}
+
+// Data Card
+.data-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  margin-bottom: 20px;
+  background: white;
+  animation: slideUp 0.6s ease-out;
+
+  ion-card-content {
+    padding: 0;
+  }
+
+  .data-list {
+    .data-slide {
+      margin-bottom: 0;
+
+      &:last-child {
+        .data-item {
+          border-bottom: none;
+        }
+      }
+    }
+
+    .data-item {
+      --background: white;
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --inner-padding-end: 0;
+      --inner-padding-start: 0;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:active {
+        --background: #f8f9fa;
+      }
+
+      .rs-avatar {
+        width: 56px;
+        height: 56px;
+        background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 16px;
+        box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+
+        .avatar-icon {
+          font-size: 32px;
+          color: white;
+        }
+      }
+
+      .data-label {
+        flex: 1;
+
+        .data-name {
+          color: #2E7D32;
+          font-weight: 700;
+          font-size: 16px;
+          margin: 0 0 8px 0;
+        }
+
+        .data-info {
+          .info-item {
+            display: flex;
+            align-items: center;
+            color: #666;
+            font-size: 12px;
+            margin: 3px 0;
+            gap: 8px;
+
+            ion-icon {
+              font-size: 14px;
+              color: #FF9800;
+              flex-shrink: 0;
+            }
+
+            span {
+              flex: 1;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
+          }
+        }
+      }
+
+      .chevron-icon {
+        color: #ccc;
+        font-size: 20px;
+      }
+    }
+
+    .action-button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 70px;
+      padding: 12px;
+
+      ion-icon {
+        font-size: 24px;
+        margin-bottom: 4px;
+      }
+
+      span {
+        font-size: 12px;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+// Empty Card
+.empty-card {
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  background: white;
+  animation: slideUp 0.6s ease-out;
+
+  ion-card-content {
+    padding: 60px 20px;
+  }
+
+  .empty-state {
+    text-align: center;
+
+    .empty-icon {
+      font-size: 80px;
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+
+    .empty-title {
+      color: #2E7D32;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+    }
+
+    .empty-text {
+      color: #999;
+      font-size: 14px;
+      margin: 0;
+    }
+  }
+}
+
+// Loading
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+
+  ion-spinner {
+    --color: white;
+  }
+}
+
+// Animations
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive
+@media (max-width: 480px) {
+  .page-container {
+    padding: 16px 12px;
+  }
+
+  .header-section {
+    .header-content {
+      .header-icon {
+        font-size: 40px;
+      }
+
+      .page-title {
+        font-size: 24px;
+      }
+
+      .page-subtitle {
+        font-size: 13px;
+      }
+    }
+  }
+
+  .search-card {
+    .search-container {
+      flex-direction: row;
+      gap: 12px;
+    }
+
+    .add-button {
+      width: 48px;
+    }
+  }
+}

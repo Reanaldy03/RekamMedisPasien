@@ -1,0 +1,7 @@
+{
+  "name": "RekamMedisPasien",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

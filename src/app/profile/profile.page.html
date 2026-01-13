@@ -1,0 +1,92 @@
+<ion-header>
+    <ion-toolbar color="success">
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Profil Saya</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+    <div class="profile-container">
+        <!-- Profile Header Card -->
+        <div class="profile-header-card">
+            <div class="avatar-section">
+                <ion-avatar class="large-avatar">
+                    <ion-icon name="person"></ion-icon>
+                </ion-avatar>
+                <h2 class="user-name">{{ userInfo.nama }}</h2>
+                <p class="user-role">{{ getRoleLabel(userInfo.role) }}</p>
+            </div>
+        </div>
+
+        <!-- Profile Info Card -->
+        <ion-card class="info-card">
+            <ion-card-header>
+                <ion-card-title>
+                    <ion-icon name="information-circle-outline"></ion-icon>
+                    Informasi Akun
+                </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <ion-icon name="person-outline"></ion-icon>
+                    </div>
+                    <div class="info-content">
+                        <p class="info-label">Username</p>
+                        <p class="info-value">{{ userInfo.username }}</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <ion-icon name="mail-outline"></ion-icon>
+                    </div>
+                    <div class="info-content">
+                        <p class="info-label">Email</p>
+                        <p class="info-value">{{ userInfo.email }}</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <ion-icon name="shield-checkmark-outline"></ion-icon>
+                    </div>
+                    <div class="info-content">
+                        <p class="info-label">Role</p>
+                        <p class="info-value">{{ getRoleLabel(userInfo.role) }}</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">
+                        <ion-icon name="calendar-outline"></ion-icon>
+                    </div>
+                    <div class="info-content">
+                        <p class="info-label">Bergabung Sejak</p>
+                        <p class="info-value">{{ userInfo.created_at | date:'dd MMMM yyyy' }}</p>
+                    </div>
+                </div>
+            </ion-card-content>
+        </ion-card>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <ion-button expand="block" color="success" (click)="editProfile()">
+                <ion-icon name="create-outline" slot="start"></ion-icon>
+                Edit Profil
+            </ion-button>
+
+            <ion-button expand="block" color="medium" (click)="changePassword()">
+                <ion-icon name="key-outline" slot="start"></ion-icon>
+                Ubah Password
+            </ion-button>
+
+            <ion-button expand="block" color="danger" (click)="logout()">
+                <ion-icon name="log-out-outline" slot="start"></ion-icon>
+                Keluar
+            </ion-button>
+        </div>
+    </div>
+</ion-content>

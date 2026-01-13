@@ -1,0 +1,110 @@
+<ion-content [fullscreen]="true" class="modal-content">
+  <div class="modal-container">
+    <!-- Header -->
+    <div class="modal-header">
+      <ion-button fill="clear" (click)="cancel()" class="close-button">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+      <h2 class="modal-title">{{ isEdit ? 'Edit Pasien' : 'Tambah Pasien' }}</h2>
+      <div class="header-spacer"></div>
+    </div>
+
+    <!-- Form Card -->
+    <ion-card class="form-card">
+      <ion-card-content>
+        <div class="form-group">
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="person-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Nama Lengkap *</ion-label>
+            <ion-input 
+              [(ngModel)]="pasienData.nama" 
+              type="text" 
+              placeholder="Masukkan nama lengkap"
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="medical-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">No. Rekam Medis</ion-label>
+            <ion-input 
+              [(ngModel)]="pasienData.no_rm" 
+              type="text" 
+              placeholder="Masukkan nomor RM"
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="calendar-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Tanggal Lahir</ion-label>
+            <ion-input 
+              [(ngModel)]="pasienData.tanggal_lahir" 
+              type="date"
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="person-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Jenis Kelamin</ion-label>
+            <ion-select 
+              [(ngModel)]="pasienData.jenis_kelamin" 
+              placeholder="Pilih jenis kelamin"
+              class="custom-select">
+              <ion-select-option value="Laki-laki">Laki-laki</ion-select-option>
+              <ion-select-option value="Perempuan">Perempuan</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="location-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Alamat</ion-label>
+            <ion-textarea 
+              [(ngModel)]="pasienData.alamat" 
+              rows="3" 
+              placeholder="Masukkan alamat"
+              class="custom-textarea">
+            </ion-textarea>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="call-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">No. Telepon</ion-label>
+            <ion-input 
+              [(ngModel)]="pasienData.no_telp" 
+              type="tel" 
+              placeholder="Masukkan nomor telepon"
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="water-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Golongan Darah</ion-label>
+            <ion-select 
+              [(ngModel)]="pasienData.golongan_darah" 
+              placeholder="Pilih golongan darah"
+              class="custom-select">
+              <ion-select-option value="A">A</ion-select-option>
+              <ion-select-option value="B">B</ion-select-option>
+              <ion-select-option value="AB">AB</ion-select-option>
+              <ion-select-option value="O">O</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </div>
+
+        <div class="button-group">
+          <ion-button expand="block" (click)="savePasien()" class="save-button" shape="round">
+            <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+            {{ isEdit ? 'Simpan Perubahan' : 'Tambah Pasien' }}
+          </ion-button>
+          <ion-button expand="block" (click)="cancel()" fill="outline" class="cancel-button" shape="round">
+            Batal
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+

@@ -1,0 +1,84 @@
+<ion-content [fullscreen]="true" class="tab-content">
+  <div class="page-container">
+    <!-- Header Section -->
+    <div class="header-section">
+      <div class="header-content">
+        <ion-icon name="people" class="header-icon"></ion-icon>
+        <h1 class="page-title">Data Pasien</h1>
+        <p class="page-subtitle">Kelola data pasien rekam medis</p>
+      </div>
+    </div>
+
+    <!-- Search Card -->
+    <ion-card class="search-card">
+      <ion-card-content>
+        <div class="search-container">
+          <ion-item lines="none" class="search-item">
+            <ion-icon name="search-outline" slot="start" class="search-icon"></ion-icon>
+            <ion-input [(ngModel)]="searchTerm" (ionInput)="filterData()" placeholder="Cari pasien..." debounce="300">
+            </ion-input>
+          </ion-item>
+          <ion-button *ngIf="canEdit" (click)="addPasien()" class="add-button" fill="solid" shape="round">
+            <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Data List -->
+    <ion-card *ngIf="filteredData.length > 0" class="data-card">
+      <ion-card-content>
+        <ion-item-sliding *ngFor="let pasien of filteredData" [disabled]="!canEdit">
+          <ion-item lines="none" class="pasien-item" (click)="canEdit ? editPasien(pasien) : null" [button]="canEdit">
+            <div slot="start" class="pasien-avatar">
+              <ion-icon name="person"></ion-icon>
+            </div>
+            <ion-label>
+              <h2 class="pasien-name">{{ pasien.nama }}</h2>
+              <p class="info-item">
+                <ion-icon name="medical-outline"></ion-icon>
+                <span>{{ pasien.no_rm }}</span>
+              </p>
+              <p class="info-item" *ngIf="pasien.tanggal_lahir">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>{{ pasien.tanggal_lahir | date:'dd MMM yyyy' }} ({{ getAge(pasien.tanggal_lahir) }} th)</span>
+              </p>
+              <p class="info-item" *ngIf="pasien.no_telp">
+                <ion-icon name="call-outline"></ion-icon>
+                <span>{{ pasien.no_telp }}</span>
+              </p>
+            </ion-label>
+            <ion-badge [color]="pasien.golongan_darah ? 'danger' : 'medium'" slot="end">
+              {{ pasien.golongan_darah || 'N/A' }}
+            </ion-badge>
+          </ion-item>
+          <ion-item-options side="end" *ngIf="canEdit">
+            <ion-item-option (click)="editPasien(pasien)" color="primary">
+              <ion-icon name="create-outline"></ion-icon>
+              Edit
+            </ion-item-option>
+            <ion-item-option (click)="deletePasien(pasien)" color="danger">
+              <ion-icon name="trash-outline"></ion-icon>
+              Hapus
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Empty State -->
+    <ion-card *ngIf="filteredData.length === 0 && !loading" class="empty-card">
+      <ion-card-content>
+        <div class="empty-state">
+          <ion-icon name="people-outline" class="empty-icon"></ion-icon>
+          <h3 class="empty-title">{{ searchTerm ? 'Tidak ditemukan' : 'Belum ada data' }}</h3>
+          <p class="empty-text">{{ searchTerm ? 'Coba kata kunci lain' : 'Mulai dengan menambahkan pasien baru' }}</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div *ngIf="loading" class="loading-container">
+      <ion-spinner color="light"></ion-spinner>
+    </div>
+  </div>
+</ion-content>

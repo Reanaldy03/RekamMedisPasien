@@ -1,0 +1,188 @@
+.modal-content {
+  --background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.modal-container {
+  padding: 20px 16px;
+  min-height: 100vh;
+}
+
+// Modal Header
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding: 0 4px;
+
+  .close-button {
+    --color: white;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    margin: 0;
+    
+    ion-icon {
+      font-size: 28px;
+    }
+  }
+
+  .modal-title {
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.5px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .header-spacer {
+    width: 40px;
+  }
+}
+
+// Form Card
+.form-card {
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  margin: 0;
+  background: white;
+  animation: slideUp 0.5s ease-out;
+
+  ion-card-content {
+    padding: 30px 25px;
+  }
+}
+
+.form-group {
+  margin-bottom: 10px;
+}
+
+.input-item {
+  --background: #f8f9fa;
+  --border-radius: 12px;
+  --padding-start: 15px;
+  --padding-end: 15px;
+  --inner-padding-end: 0;
+  --inner-padding-start: 0;
+  margin-bottom: 18px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+
+  &:focus-within {
+    --background: #ffffff;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+  }
+
+  .input-icon {
+    color: #4CAF50;
+    font-size: 22px;
+    margin-right: 12px;
+    margin-top: 8px;
+  }
+
+  .input-label {
+    color: #2E7D32;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .custom-input,
+  .custom-select,
+  .custom-textarea {
+    --color: #333;
+    --placeholder-color: #999;
+    font-size: 15px;
+  }
+
+  ion-input,
+  ion-select,
+  ion-textarea {
+    --padding-start: 0;
+  }
+}
+
+.button-group {
+  margin-top: 25px;
+
+  .save-button {
+    --background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    --background-activated: #2E7D32;
+    --color: white;
+    --box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+    margin-bottom: 12px;
+    height: 52px;
+    font-weight: 600;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      --box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+      transform: translateY(-2px);
+    }
+
+    ion-icon {
+      font-size: 20px;
+      margin-right: 8px;
+    }
+  }
+
+  .cancel-button {
+    --border-color: #4CAF50;
+    --color: #4CAF50;
+    --background: transparent;
+    height: 48px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      --background: rgba(76, 175, 80, 0.1);
+    }
+  }
+}
+
+// Animations
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive
+@media (max-width: 480px) {
+  .modal-container {
+    padding: 16px 12px;
+  }
+
+  .modal-header {
+    .modal-title {
+      font-size: 20px;
+    }
+  }
+
+  .form-card {
+    ion-card-content {
+      padding: 25px 20px;
+    }
+  }
+
+  .input-item {
+    margin-bottom: 15px;
+  }
+}
+

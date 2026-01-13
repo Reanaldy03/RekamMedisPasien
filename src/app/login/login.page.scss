@@ -1,0 +1,256 @@
+.login-content {
+  --background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+  --padding-start: 0;
+  --padding-end: 0;
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 30px 20px;
+  position: relative;
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeInDown 0.6s ease-out;
+
+  .logo-wrapper {
+    display: inline-block;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .logo {
+    width: 100px;
+    height: 100px;
+    display: block;
+  }
+
+  .app-title {
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.5px;
+  }
+
+  .page-title {
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+
+  .subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    margin: 0;
+    font-weight: 400;
+  }
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  margin: 0;
+  background: white;
+  animation: slideUp 0.5s ease-out;
+
+  ion-card-content {
+    padding: 30px 25px;
+  }
+
+  &.register-card {
+    max-width: 450px;
+  }
+}
+
+.form-group {
+  margin-bottom: 10px;
+}
+
+.input-item {
+  --background: #f8f9fa;
+  --border-radius: 12px;
+  --padding-start: 15px;
+  --padding-end: 15px;
+  --inner-padding-end: 0;
+  --inner-padding-start: 0;
+  margin-bottom: 18px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+
+  &:focus-within {
+    --background: #ffffff;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+  }
+
+  .input-icon {
+    color: #4CAF50;
+    font-size: 22px;
+    margin-right: 12px;
+    align-self: center;
+  }
+
+  .input-label {
+    color: #2E7D32;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .custom-input {
+    --color: #333;
+    --placeholder-color: #999;
+    font-size: 15px;
+  }
+
+  ion-input {
+    --padding-start: 0;
+  }
+
+  .eye-button {
+    --color: #4CAF50;
+    --padding-start: 8px;
+    --padding-end: 8px;
+    margin: 0;
+    height: auto;
+    align-self: center;
+
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+}
+
+.login-button {
+  --background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  --background-activated: #2E7D32;
+  --color: white;
+  --box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+  margin-top: 25px;
+  height: 52px;
+  font-weight: 600;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+
+  &:hover {
+    --box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+    transform: translateY(-2px);
+  }
+
+  ion-icon {
+    font-size: 20px;
+    margin-right: 8px;
+  }
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 25px;
+
+  p {
+    color: #666;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .link-text {
+    color: #4CAF50;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+
+    &:hover {
+      color: #2E7D32;
+      text-decoration: underline;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
+
+// Animations
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Responsive
+@media (max-width: 480px) {
+  .login-container {
+    padding: 20px 15px;
+  }
+
+  .logo-section {
+    margin-bottom: 30px;
+
+    .logo-wrapper {
+      padding: 12px;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+    }
+
+    .app-title {
+      font-size: 20px;
+    }
+
+    .page-title {
+      font-size: 18px;
+    }
+  }
+
+  .login-card {
+    ion-card-content {
+      padding: 25px 20px;
+    }
+  }
+
+  .input-item {
+    margin-bottom: 15px;
+  }
+}

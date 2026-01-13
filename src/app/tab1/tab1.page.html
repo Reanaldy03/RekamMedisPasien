@@ -1,0 +1,131 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="dashboard-container">
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <div class="greeting-section">
+        <h2 class="greeting-text">Halo, {{ userName }}</h2>
+        <p class="greeting-subtitle">Selamat datang kembali</p>
+      </div>
+      <div class="profile-icon" (click)="goToProfile()">
+        <ion-avatar>
+          <ion-icon name="person"></ion-icon>
+        </ion-avatar>
+      </div>
+    </div>
+
+    <!-- Dashboard Title -->
+    <div class="dashboard-header">
+      <div class="welcome-section">
+        <ion-icon name="analytics-outline" class="header-icon"></ion-icon>
+        <div>
+          <h1 class="dashboard-title">Dashboard</h1>
+          <p class="dashboard-subtitle">Rekam Medis Pasien</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+      <ion-card class="stat-card" button [routerLink]="['/tabs/tab4']">
+        <ion-card-content>
+          <div class="stat-icon-wrapper pasien-color">
+            <ion-icon name="people"></ion-icon>
+          </div>
+          <h2 class="stat-number">{{ stats.totalPasien }}</h2>
+          <p class="stat-label">Total Pasien</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="stat-card" button [routerLink]="['/tabs/tab3']">
+        <ion-card-content>
+          <div class="stat-icon-wrapper dokter-color">
+            <ion-icon name="medkit"></ion-icon>
+          </div>
+          <h2 class="stat-number">{{ stats.totalDokter }}</h2>
+          <p class="stat-label">Total Dokter</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="stat-card" button [routerLink]="['/tabs/tab2']">
+        <ion-card-content>
+          <div class="stat-icon-wrapper rs-color">
+            <ion-icon name="business"></ion-icon>
+          </div>
+          <h2 class="stat-number">{{ stats.totalRumahSakit }}</h2>
+          <p class="stat-label">Rumah Sakit</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="stat-card" button [routerLink]="['/tabs/tab5']">
+        <ion-card-content>
+          <div class="stat-icon-wrapper rekam-color">
+            <ion-icon name="document-text"></ion-icon>
+          </div>
+          <h2 class="stat-number">{{ stats.totalRekamMedis }}</h2>
+          <p class="stat-label">Rekam Medis</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Quick Access Section -->
+    <div class="section-header">
+      <h2>Quick Access</h2>
+    </div>
+
+    <div class="quick-access-grid">
+      <ion-card class="quick-card" button [routerLink]="['/tabs/tab5']">
+        <ion-card-content>
+          <ion-icon name="add-circle" class="quick-icon"></ion-icon>
+          <p class="quick-label">Rekam Medis Baru</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="quick-card" button [routerLink]="['/tabs/tab4']">
+        <ion-card-content>
+          <ion-icon name="person-add" class="quick-icon"></ion-icon>
+          <p class="quick-label">Pasien Baru</p>
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card class="quick-card" button [routerLink]="['/tabs/tab6']">
+        <ion-card-content>
+          <ion-icon name="flask" class="quick-icon"></ion-icon>
+          <p class="quick-label">Master Data</p>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="section-header">
+      <h2>Aktivitas Terbaru</h2>
+    </div>
+
+    <ion-card class="activity-card" *ngIf="recentRecords.length > 0">
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let record of recentRecords" lines="full" button [routerLink]="['/tabs/tab5']">
+            <ion-icon name="medical" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h3>{{ record.nama_pasien }}</h3>
+              <p>{{ record.diagnosa }}</p>
+              <p class="activity-date">{{ record.tanggal_kunjungan | date:'dd MMM yyyy, HH:mm' }}</p>
+            </ion-label>
+            <ion-note slot="end" color="medium">
+              {{ record.nama_dokter }}
+            </ion-note>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="empty-card" *ngIf="recentRecords.length === 0">
+      <ion-card-content>
+        <div class="empty-state">
+          <ion-icon name="document-text-outline" class="empty-icon"></ion-icon>
+          <h3 class="empty-title">Belum ada aktivitas</h3>
+          <p class="empty-text">Aktivitas rekam medis akan ditampilkan di sini</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

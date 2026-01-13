@@ -1,0 +1,86 @@
+<ion-content [fullscreen]="true" class="modal-content">
+  <div class="modal-container">
+    <!-- Header -->
+    <div class="modal-header">
+      <ion-button fill="clear" (click)="cancel()" class="close-button">
+        <ion-icon name="close" slot="icon-only"></ion-icon>
+      </ion-button>
+      <h2 class="modal-title">{{ isEdit ? 'Edit Rekam Medis' : 'Tambah Rekam Medis' }}</h2>
+      <div class="header-spacer"></div>
+    </div>
+
+    <!-- Form Card -->
+    <ion-card class="form-card">
+      <ion-card-content>
+        <div class="form-group">
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="person-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Pasien *</ion-label>
+            <ion-select 
+              [(ngModel)]="penyakitData.pasien_id" 
+              placeholder="Pilih pasien"
+              class="custom-select">
+              <ion-select-option *ngFor="let pasien of pasienList" [value]="pasien.id">
+                {{ pasien.nama }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="medical-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Nama Penyakit *</ion-label>
+            <ion-input 
+              [(ngModel)]="penyakitData.nama_penyakit" 
+              type="text" 
+              placeholder="Masukkan nama penyakit"
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="document-text-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Diagnosa</ion-label>
+            <ion-textarea 
+              [(ngModel)]="penyakitData.diagnosa" 
+              rows="3" 
+              placeholder="Masukkan diagnosa"
+              class="custom-textarea">
+            </ion-textarea>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="calendar-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Tanggal</ion-label>
+            <ion-input 
+              [(ngModel)]="penyakitData.tanggal" 
+              type="date"
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="clipboard-outline" slot="start" class="input-icon"></ion-icon>
+            <ion-label position="stacked" class="input-label">Catatan</ion-label>
+            <ion-textarea 
+              [(ngModel)]="penyakitData.catatan" 
+              rows="4" 
+              placeholder="Masukkan catatan tambahan"
+              class="custom-textarea">
+            </ion-textarea>
+          </ion-item>
+        </div>
+
+        <div class="button-group">
+          <ion-button expand="block" (click)="savePenyakit()" class="save-button" shape="round">
+            <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+            {{ isEdit ? 'Simpan Perubahan' : 'Tambah Rekam Medis' }}
+          </ion-button>
+          <ion-button expand="block" (click)="cancel()" fill="outline" class="cancel-button" shape="round">
+            Batal
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+

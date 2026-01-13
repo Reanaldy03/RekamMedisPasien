@@ -1,0 +1,122 @@
+<ion-content [fullscreen]="true" class="tab-content">
+    <div class="page-container">
+        <div class="header-section">
+            <div class="header-content">
+                <ion-icon name="flask" class="header-icon"></ion-icon>
+                <h1 class="page-title">Master Data</h1>
+                <p class="page-subtitle">Penyakit & Obat</p>
+            </div>
+        </div>
+
+        <!-- Segment -->
+        <ion-segment [(ngModel)]="segment" (ionChange)="segmentChanged()">
+            <ion-segment-button value="penyakit">
+                <ion-label>Penyakit</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="obat">
+                <ion-label>Obat</ion-label>
+            </ion-segment-button>
+        </ion-segment>
+
+        <!-- Penyakit Section -->
+        <div *ngIf="segment === 'penyakit'">
+            <ion-card class="search-card">
+                <ion-card-content>
+                    <div class="search-container">
+                        <ion-item lines="none" class="search-item">
+                            <ion-icon name="search-outline" slot="start" class="search-icon"></ion-icon>
+                            <ion-input [(ngModel)]="searchPenyakit" (ionInput)="filterPenyakit()"
+                                placeholder="Cari penyakit...">
+                            </ion-input>
+                        </ion-item>
+                        <ion-button *ngIf="isAdmin" (click)="addPenyakit()" class="add-button" fill="solid"
+                            shape="round">
+                            <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+                        </ion-button>
+                    </div>
+                </ion-card-content>
+            </ion-card>
+
+            <ion-card *ngIf="filteredPenyakit.length > 0" class="data-card">
+                <ion-card-content>
+                    <ion-item-sliding *ngFor="let item of filteredPenyakit" [disabled]="!isAdmin">
+                        <ion-item lines="full" class="data-item" (click)="isAdmin ? editPenyakit(item) : null"
+                            [button]="isAdmin">
+                            <div slot="start" class="item-icon-container penyakit-icon">
+                                <ion-icon name="medkit"></ion-icon>
+                            </div>
+                            <ion-label>
+                                <h2 class="item-title"><strong>{{ item.kode_icd }}</strong> - {{ item.nama_penyakit }}
+                                </h2>
+                                <p class="item-subtitle" *ngIf="item.kategori">{{ item.kategori }}</p>
+                            </ion-label>
+                            <ion-icon *ngIf="isAdmin" name="chevron-forward-outline" slot="end" color="medium">
+                            </ion-icon>
+                        </ion-item>
+                        <ion-item-options side="end" *ngIf="isAdmin">
+                            <ion-item-option (click)="editPenyakit(item)" color="primary">
+                                <ion-icon name="create-outline"></ion-icon>
+                            </ion-item-option>
+                            <ion-item-option (click)="deletePenyakit(item)" color="danger">
+                                <ion-icon name="trash-outline"></ion-icon>
+                            </ion-item-option>
+                        </ion-item-options>
+                    </ion-item-sliding>
+                </ion-card-content>
+            </ion-card>
+        </div>
+
+        <!-- Obat Section -->
+        <div *ngIf="segment === 'obat'">
+            <ion-card class="search-card">
+                <ion-card-content>
+                    <div class="search-container">
+                        <ion-item lines="none" class="search-item">
+                            <ion-icon name="search-outline" slot="start" class="search-icon"></ion-icon>
+                            <ion-input [(ngModel)]="searchObat" (ionInput)="filterObat()" placeholder="Cari obat...">
+                            </ion-input>
+                        </ion-item>
+                        <ion-button *ngIf="isAdmin" (click)="addObat()" class="add-button" fill="solid" shape="round">
+                            <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+                        </ion-button>
+                    </div>
+                </ion-card-content>
+            </ion-card>
+
+            <ion-card *ngIf="filteredObat.length > 0" class="data-card">
+                <ion-card-content>
+                    <ion-item-sliding *ngFor="let item of filteredObat" [disabled]="!isAdmin">
+                        <ion-item lines="full" class="data-item" (click)="isAdmin ? editObat(item) : null"
+                            [button]="isAdmin">
+                            <div slot="start" class="item-icon-container obat-icon">
+                                <ion-icon name="flask"></ion-icon>
+                            </div>
+                            <ion-label>
+                                <h2 class="item-title"><strong>{{ item.nama_obat }}</strong></h2>
+                                <p class="item-subtitle">{{ item.jenis }} - {{ item.kategori }}</p>
+                                <p class="item-detail" *ngIf="item.stok !== undefined">Stok: {{ item.stok }} {{
+                                    item.satuan }}</p>
+                            </ion-label>
+                            <ion-badge slot="end"
+                                [color]="item.stok && item.stok <= (item.stok_minimum || 10) ? 'danger' : 'success'">
+                                {{ item.stok || 0 }}
+                            </ion-badge>
+                        </ion-item>
+                        <ion-item-options side="end" *ngIf="isAdmin">
+                            <ion-item-option (click)="editObat(item)" color="primary">
+                                <ion-icon name="create-outline"></ion-icon>
+                            </ion-item-option>
+                            <ion-item-option (click)="deleteObat(item)" color="danger">
+                                <ion-icon name="trash-outline"></ion-icon>
+                            </ion-item-option>
+                        </ion-item-options>
+                    </ion-item-sliding>
+                </ion-card-content>
+            </ion-card>
+        </div>
+
+        <div *ngIf="loading" class="loading-container">
+            <ion-spinner color="light"></ion-spinner>
+        </div>
+    </div>
+</ion-content>
